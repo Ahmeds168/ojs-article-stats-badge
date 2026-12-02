@@ -1,1 +1,12 @@
 
+msgid ""
+msgstr ""
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "plugins.generic.articleStatsBadge.displayName"
+msgstr "Article Stats Badge"
+
+msgid "plugins.generic.articleStatsBadge.description"
+msgstr "Shows the number of views and downloads on each article page."
