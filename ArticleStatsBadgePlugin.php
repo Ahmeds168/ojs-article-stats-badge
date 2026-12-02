@@ -23,6 +23,21 @@ class ArticleStatsBadgePlugin extends GenericPlugin
         return false;
     }
 
+    public function getCounts(int $submissionId): array
+{
+    $views = DB::table('metrics_submission')
+        ->where('submission_id', $submissionId)
+        ->where('assoc_type', Application::ASSOC_TYPE_SUBMISSION)
+        ->sum('metric');
+
+    $downloads = DB::table('metrics_submission')
+        ->where('submission_id', $submissionId)
+        ->where('assoc_type', Application::ASSOC_TYPE_SUBMISSION_FILE)
+        ->sum('metric');
+
+    return ['views' => (int) $views, 'downloads' => (int) $downloads];
+}
+
     public function getDisplayName()
     {
         return __('plugins.generic.articleStatsBadge.displayName');
