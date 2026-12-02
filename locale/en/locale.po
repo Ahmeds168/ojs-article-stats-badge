@@ -10,3 +10,6 @@ msgstr "Article Stats Badge"
 
 msgid "plugins.generic.articleStatsBadge.description"
 msgstr "Shows the number of views and downloads on each article page."
+
+msgid "plugins.generic.articleStatsBadge.badge"
+msgstr "👁 {$views} views · ⬇ {$downloads} downloads"
