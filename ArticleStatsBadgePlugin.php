@@ -18,11 +18,24 @@ class ArticleStatsBadgePlugin extends GenericPlugin
     }
 
     public function showBadge(string $hookName, array $args): bool
-    {
-        $output = &$args[2];
-        $output .= '<div class="article-stats-badge">Stats coming soon</div>';
+{
+    $smarty = $args[1];
+    $output = &$args[2];
+
+    $article = $smarty->getTemplateVars('article');
+    if (!$article) {
         return false;
     }
+
+    $counts = $this->getCounts($article->getId());
+
+    $output .= '<div class="article-stats-badge">'
+        . '👁 ' . number_format($counts['views']) . ' views · '
+        . '⬇ ' . number_format($counts['downloads']) . ' downloads'
+        . '</div>';
+
+    return false;
+}
 
     public function getCounts(int $submissionId): array
 {
