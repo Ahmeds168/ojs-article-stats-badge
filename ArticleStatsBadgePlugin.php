@@ -1,6 +1,7 @@
 <?php
 
 namespace APP\plugins\generic\articleStatsBadge;
+
 use APP\core\Application;
 use Illuminate\Support\Facades\DB;
 use PKP\plugins\GenericPlugin;
@@ -18,39 +19,41 @@ class ArticleStatsBadgePlugin extends GenericPlugin
     }
 
     public function showBadge(string $hookName, array $args): bool
-{
-    $smarty = $args[1];
-    $output = &$args[2];
+    {
+        $smarty = $args[1];
+        $output = &$args[2];
 
-    $article = $smarty->getTemplateVars('article');
-    if (!$article) {
+        $article = $smarty->getTemplateVars('article');
+        if (!$article) {
+            return false;
+        }
+
+        $counts = $this->getCounts($article->getId());
+
+        $output .= '<div class="article-stats-badge">'
+            . __('plugins.generic.articleStatsBadge.badge', [
+                'views' => number_format($counts['views']),
+                'downloads' => number_format($counts['downloads']),
+            ])
+            . '</div>';
+
         return false;
     }
 
-    $counts = $this->getCounts($article->getId());
-
-    $output .= '<div class="article-stats-badge">'
-        . '👁 ' . number_format($counts['views']) . ' views · '
-        . '⬇ ' . number_format($counts['downloads']) . ' downloads'
-        . '</div>';
-
-    return false;
-}
-
     public function getCounts(int $submissionId): array
-{
-    $views = DB::table('metrics_submission')
-        ->where('submission_id', $submissionId)
-        ->where('assoc_type', Application::ASSOC_TYPE_SUBMISSION)
-        ->sum('metric');
+    {
+        $views = DB::table('metrics_submission')
+            ->where('submission_id', $submissionId)
+            ->where('assoc_type', Application::ASSOC_TYPE_SUBMISSION)
+            ->sum('metric');
 
-    $downloads = DB::table('metrics_submission')
-        ->where('submission_id', $submissionId)
-        ->where('assoc_type', Application::ASSOC_TYPE_SUBMISSION_FILE)
-        ->sum('metric');
+        $downloads = DB::table('metrics_submission')
+            ->where('submission_id', $submissionId)
+            ->where('assoc_type', Application::ASSOC_TYPE_SUBMISSION_FILE)
+            ->sum('metric');
 
-    return ['views' => (int) $views, 'downloads' => (int) $downloads];
-}
+        return ['views' => (int) $views, 'downloads' => (int) $downloads];
+    }
 
     public function getDisplayName()
     {
