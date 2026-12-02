@@ -1,7 +1,8 @@
 <?php
 
 namespace APP\plugins\generic\articleStatsBadge;
-
+use APP\core\Application;
+use Illuminate\Support\Facades\DB;
 use PKP\plugins\GenericPlugin;
 use PKP\plugins\Hook;
 
